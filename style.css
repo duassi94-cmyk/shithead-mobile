@@ -9,6 +9,12 @@
       --success: #10b981;
       --text: #f8fafc;
       --text-dim: #94a3b8;
+      /* Tons repetidos pelo CSS, agora com nome (antes eram 70+ cores soltas) */
+      --ink: #0f172a;          /* texto escuro sobre fundo claro, bordas escuras */
+      --gold-soft: #fde68a;    /* destaques em amarelo claro (sua vez, contadores) */
+      --ember-dark: #7c2d12;   /* contorno do GOMBRA!, texto do Coringa */
+      --slate-800: #1e293b;
+      --slate-700: #334155;
       --card-w: 58px;
       --card-h: 84px;
       --radius: 12px;
@@ -216,7 +222,7 @@
       height: 24px;
       border-radius: 50%;
       background: var(--accent);
-      color: #0f172a;
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -354,7 +360,7 @@
     .hint-left { text-align: left; }
 
     /* Regras: estilos prontos + texto do que vale na mesa */
-    .preset-badge { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+    .preset-badge { background: rgba(245, 158, 11, 0.18); color: var(--gold-soft); }
     .preset-list { display: flex; flex-direction: column; gap: 6px; }
     /* Cartão de cada estilo de regra: toque carrega; abaixo, 1 ou 2 baralhos */
     .preset-card {
@@ -396,7 +402,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .deck-seg button[aria-pressed="true"] { background: var(--accent); color: #0f172a; }
+    .deck-seg button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
     .deck-seg button:disabled { opacity: 0.35; cursor: default; }
     .preset-icon {
       width: 44px;
@@ -424,7 +430,7 @@
       font-size: 1.75rem;
       font-weight: 900;
       letter-spacing: -0.8px;
-      background: linear-gradient(135deg, #fbbf24, #ef4444);
+      background: linear-gradient(135deg, #fbbf24, var(--danger));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -474,9 +480,9 @@
     .bigpile-input { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text-dim); white-space: nowrap; }
     .bigpile-input input { width: 64px; text-align: center; }
     input[type="text"], input[type="number"], select {
-      background: #0f172a;
+      background: var(--ink);
       color: var(--text);
-      border: 1px solid #334155;
+      border: 1px solid var(--slate-700);
       padding: 7px 10px;
       border-radius: 8px;
       font-size: 0.88rem;
@@ -491,7 +497,7 @@
 
     .btn {
       background: var(--accent);
-      color: #0f172a;
+      color: var(--ink);
       font-weight: 800;
       border: none;
       padding: 10px 14px;
@@ -505,7 +511,7 @@
     .btn:active { transform: scale(0.96); }
     .btn:disabled { opacity: 0.4; pointer-events: none; }
     .btn-secondary { background: var(--surface-light); color: var(--text); }
-    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; } /* contraste 4,8:1 com o texto branco (o --danger dava 3,8) */
     .btn-success { background: var(--success); color: #052e16; }
 
     /* PERFIL & AVATAR */
@@ -520,7 +526,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent);
-      background: #1e293b;
+      background: var(--slate-800);
       flex-shrink: 0;
     }
     .avatar-sm {
@@ -529,7 +535,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid rgba(255,255,255,0.3);
-      background: #1e293b;
+      background: var(--slate-800);
       flex-shrink: 0;
     }
 
@@ -558,7 +564,7 @@
       border-radius: 99px;
       font-size: 0.7rem;
       font-weight: 700;
-      background: #334155;
+      background: var(--slate-700);
     }
 
     #qr-container {
@@ -575,7 +581,7 @@
        MESA DE JOGO (v5) — mesa redonda estilo cassino
        ========================================================================== */
     #screen-game {
-      background: radial-gradient(ellipse at 50% 40%, #1e293b 0%, #0b1120 75%);
+      background: radial-gradient(ellipse at 50% 40%, var(--slate-800) 0%, #0b1120 75%);
       position: relative;
       gap: 5px;
     }
@@ -624,7 +630,7 @@
     .camera-actions .btn { flex: 1; }
     .camera-actions .camera-shot { flex: 2; font-size: 1rem; }
     /* PLACAR */
-    .board-tabs { display: flex; gap: 4px; background: #0f172a; padding: 3px; border-radius: 99px; }
+    .board-tabs { display: flex; gap: 4px; background: var(--ink); padding: 3px; border-radius: 99px; }
     .board-tab {
       border: none;
       background: transparent;
@@ -636,7 +642,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .board-tab.active { background: var(--accent); color: #0f172a; }
+    .board-tab.active { background: var(--accent); color: var(--ink); }
     .board-note { font-size: 0.68rem; color: var(--text-dim); }
     .board-empty { font-size: 0.8rem; color: var(--text-dim); padding: 6px 0; }
     .board { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
@@ -678,7 +684,7 @@
     }
     .net-info { background: rgba(56, 189, 248, 0.12); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.45); }
     .net-ok { background: rgba(16, 185, 129, 0.14); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.5); }
-    .net-warn { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.5); }
+    .net-warn { background: rgba(245, 158, 11, 0.14); color: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.5); }
     .net-error { background: rgba(239, 68, 68, 0.15); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.55); }
     .invite-banner {
       font-size: 0.8rem;
@@ -691,12 +697,12 @@
     .resume-box { border: 1px solid rgba(16, 185, 129, 0.7); background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.1)); }
     .resume-text { font-size: 0.82rem; line-height: 1.35; }
     /* Selo BETA / LOCAL ao lado do nome (versões de teste, com salas separadas) */
-    .env-badge { font-size: 0.62rem; letter-spacing: 1px; vertical-align: middle; padding: 2px 7px; border-radius: 99px; background: var(--cyan); color: #0f172a; -webkit-text-fill-color: #0f172a; -webkit-background-clip: border-box; background-clip: border-box; }
+    .env-badge { font-size: 0.62rem; letter-spacing: 1px; vertical-align: middle; padding: 2px 7px; border-radius: 99px; background: var(--cyan); color: var(--ink); -webkit-text-fill-color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; }
     .env-badge[hidden] { display: none; }
     /* Código da sala: letras maiúsculas espaçadas, fácil de ler em voz alta */
     .room-code-input { text-transform: uppercase; letter-spacing: 3px; font-weight: 700; }
     .room-code-input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; }
-    .btn.btn-locked { background: rgba(245, 158, 11, 0.2); border: 1px solid var(--accent); color: #fde68a; }
+    .btn.btn-locked { background: rgba(245, 158, 11, 0.2); border: 1px solid var(--accent); color: var(--gold-soft); }
     .invite-url {
       font-size: 0.7rem;
       color: var(--cyan);
@@ -707,7 +713,7 @@
     }
     .rules-warning {
       font-size: 0.76rem;
-      color: #fde68a;
+      color: var(--gold-soft);
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.5);
       border-radius: 8px;
@@ -733,7 +739,7 @@
     }
     .dir-chip { color: var(--cyan); }
     .rule-chip {
-      color: #fde68a;
+      color: var(--gold-soft);
       min-width: 0;
       flex: 1;
       text-align: center;
@@ -789,7 +795,7 @@
     .seq-node.seq-active {
       background: rgba(245, 158, 11, 0.28);
       border-color: var(--accent);
-      color: #fde68a;
+      color: var(--gold-soft);
       box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
       transform: scale(1.06);
     }
@@ -824,7 +830,7 @@
       align-items: center;
       justify-content: flex-end;
       /* As pilhas ficam acima da faixa que a mão ampliada cobre: abrir a mão nunca esconde o monte */
-      padding-bottom: calc(var(--card-h) + 20px);
+      padding-bottom: max(calc(var(--card-h) + 20px), var(--hand-reserve, 0px));
       gap: 6px;
       transition: box-shadow 0.2s;
     }
@@ -881,7 +887,7 @@
       font-size: 0.72rem;
       font-weight: 700;
       text-align: center;
-      color: #fde68a;
+      color: var(--gold-soft);
       max-width: 88%;
       /* Até 2 linhas com altura reservada: o texto não é cortado e as pilhas não pulam */
       white-space: normal;
@@ -957,8 +963,8 @@
       height: 46px;
       border-radius: 50%;
       object-fit: cover;
-      background: #1e293b;
-      border: 3px solid #334155;
+      background: var(--slate-800);
+      border: 3px solid var(--slate-700);
       box-shadow: 0 4px 10px rgba(0,0,0,0.55);
       transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
     }
@@ -983,20 +989,20 @@
       position: absolute;
       right: -12px;
       bottom: -4px;
-      background: #fde68a;
-      color: #0f172a;
+      background: var(--gold-soft);
+      color: var(--ink);
       font-size: 0.66rem;
       font-weight: 900;
       padding: 1px 6px;
       border-radius: 99px;
-      border: 2px solid #0f172a;
+      border: 2px solid var(--ink);
     }
     .skull-badge {
       font-size: 0.62rem;
       font-weight: 900;
       color: #fecaca;
       background: rgba(127, 29, 29, 0.85);
-      border: 1px solid #ef4444;
+      border: 1px solid var(--danger);
       padding: 0 5px;
       border-radius: 99px;
       white-space: nowrap;
@@ -1016,9 +1022,9 @@
       padding: 1px 7px;
       border-radius: 99px;
     }
-    .seat.turn-active .seat-name { background: var(--accent); color: #0f172a; }
+    .seat.turn-active .seat-name { background: var(--accent); color: var(--ink); }
     .seat-status { font-size: 0.58rem; font-weight: 800; color: var(--cyan); height: 0.7rem; line-height: 0.7rem; }
-    .seat.turn-active .seat-status { color: #fde68a; }
+    .seat.turn-active .seat-status { color: var(--gold-soft); }
     .seat.safe-out .seat-status { color: #6ee7b7; }
     .opp-mini-table { display: flex; justify-content: center; gap: 3px; }
     .mini-slot {
@@ -1036,7 +1042,7 @@
       color: transparent;
       box-shadow: 0 2px 4px rgba(0,0,0,0.5);
     }
-    .mini-slot.open-card { background: #fff; color: #0f172a; transform: translate(2px, 3px); }
+    .mini-slot.open-card { background: #fff; color: var(--ink); transform: translate(2px, 3px); }
     .mini-slot.red { color: #dc2626; }
     .mini-slot.empty { background: transparent; border: 1px dashed rgba(255,255,255,0.2); box-shadow: none; }
     /* Assentos compactos (mesa apertada): menores, mas com texto legível */
@@ -1170,7 +1176,7 @@
       top: -10px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0f172a;
+      background: var(--ink);
       color: #cbd5e1;
       border: 1px solid rgba(255,255,255,0.25);
       font-size: 0.54rem;
@@ -1179,7 +1185,7 @@
       white-space: nowrap;
       pointer-events: none;
     }
-    .discard-play-tag.tag-latest { background: var(--accent); color: #0f172a; border-color: #fde68a; font-weight: 900; }
+    .discard-play-tag.tag-latest { background: var(--accent); color: var(--ink); border-color: var(--gold-soft); font-weight: 900; }
     .discard-stack .discard-play-tag { z-index: 3; top: -9px; transform: none; }
     .discard-stack .discard-play-tag.tag-prev { left: -2px; }
     .discard-stack .discard-play-tag.tag-latest { left: auto; right: -2px; }
@@ -1218,9 +1224,9 @@
     /* espaço fixo para a contagem "GOMBRA! 10" → "GOMBRA! 1": o botão não muda de largura */
     .gombra-btn .gcount { display: inline-block; width: 2.6ch; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
     .gombra-btn {
-      color: #0f172a;
+      color: var(--ink);
       background: linear-gradient(135deg, #fbbf24, #f97316);
-      border-color: #fde68a;
+      border-color: var(--gold-soft);
     }
     .gombra-btn:not(:disabled) { animation: pulse 0.6s infinite alternate; box-shadow: 0 0 12px rgba(249, 115, 22, 0.7); }
     .dormiu-btn {
@@ -1287,15 +1293,15 @@
       color: #fff7d6;
       /* Selo laranja + contorno feito com sombras: o -webkit-text-stroke
          desenhava linhas por dentro das letras no Firefox (Android) */
-      background: linear-gradient(135deg, #f59e0b, #ea580c 60%, #c2410c);
-      border: 3px solid #fde68a;
+      background: linear-gradient(135deg, var(--accent), #ea580c 60%, #c2410c);
+      border: 3px solid var(--gold-soft);
       border-radius: 18px;
       padding: 8px 18px 6px;
-      box-shadow: 0 8px 0 #7c2d12, 0 14px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 8px 0 var(--ember-dark), 0 14px 30px rgba(0,0,0,0.6);
       text-shadow:
-        -2px -2px 0 #7c2d12, 2px -2px 0 #7c2d12, -2px 2px 0 #7c2d12, 2px 2px 0 #7c2d12,
-        0 -2px 0 #7c2d12, 0 2px 0 #7c2d12, -2px 0 0 #7c2d12, 2px 0 0 #7c2d12,
-        0 4px 0 #7c2d12;
+        -2px -2px 0 var(--ember-dark), 2px -2px 0 var(--ember-dark), -2px 2px 0 var(--ember-dark), 2px 2px 0 var(--ember-dark),
+        0 -2px 0 var(--ember-dark), 0 2px 0 var(--ember-dark), -2px 0 0 var(--ember-dark), 2px 0 0 var(--ember-dark),
+        0 4px 0 var(--ember-dark);
       white-space: nowrap;
       z-index: 36;
       animation: gombra 1.8s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
@@ -1380,8 +1386,8 @@
       top: 4px;
       transform: translateX(-50%);
       width: min(92%, 420px);
-      background: #f8fafc;
-      color: #0f172a;
+      background: var(--text);
+      color: var(--ink);
       border-radius: 14px;
       padding: 10px 12px;
       z-index: 45; /* acima da mão ampliada */
@@ -1428,7 +1434,7 @@
       font-variant-numeric: tabular-nums;
       background: rgba(245, 158, 11, 0.2);
       border: 1px solid var(--accent);
-      color: #fde68a;
+      color: var(--gold-soft);
       padding: 2px 9px;
       border-radius: 99px;
       font-weight: 800;
@@ -1494,8 +1500,8 @@
       position: relative;
       width: 24px; height: 36px;
       border-radius: 4px;
-      background: #fff; color: #0f172a;
-      border: 1px solid #94a3b8;
+      background: #fff; color: var(--ink);
+      border: 1px solid var(--text-dim);
       box-shadow: -2px 1px 3px rgba(0,0,0,0.35);
       font-size: 0.7rem; font-weight: 900; line-height: 1; letter-spacing: -0.8px;
       padding: 3px 0 0 2px;
@@ -1509,13 +1515,13 @@
       font-style: normal; font-size: 0.54rem; font-weight: 900;
       color: #b45309; margin-top: 2px; letter-spacing: -0.5px;
     }
-    .dock-card.joker { background: linear-gradient(135deg, #fef3c7, #fbbf24); color: #7c2d12; }
+    .dock-card.joker { background: linear-gradient(135deg, #fef3c7, #fbbf24); color: var(--ember-dark); }
     .dock-card.back {
       background: repeating-linear-gradient(45deg, var(--back-1) 0 3px, var(--back-2) 3px 6px);
       border: 2px solid #fff;
     }
     .dock-label { font-size: 0.62rem; font-weight: 800; text-align: center; line-height: 1.1; white-space: nowrap; flex-shrink: 0; width: 3.6em; color: var(--text-dim); }
-    .dock-label .dock-n { display: block; font-size: 1.15rem; color: #fde68a; font-variant-numeric: tabular-nums; }
+    .dock-label .dock-n { display: block; font-size: 1.15rem; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
 
     /* Mão ampliada: camada sobre a parte de baixo da mesa (não empurra nada) */
     .hand-layer {
@@ -1542,7 +1548,7 @@
       transition: opacity 0.18s, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
     }
     .player-zone.my-turn .hand-layer { border-color: var(--accent); box-shadow: 0 -2px 0 var(--accent), 0 -10px 24px rgba(245, 158, 11, 0.3); }
-    .hand-layer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 800; color: #fde68a; line-height: 1.2; }
+    .hand-layer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 800; color: var(--gold-soft); line-height: 1.2; }
     .hand-layer-head .btn { white-space: nowrap; flex-shrink: 0; padding: 4px 9px; }
     /* Com a mão ampliada a miniatura some (a camada desce sobre o espaço dela; nada se mexe) */
     .player-zone.hand-open .zone-row { visibility: hidden; }
@@ -1621,12 +1627,12 @@
       top: -10px;
       right: -10px;
       background: var(--accent);
-      color: #0f172a;
+      color: var(--ink);
       font-weight: 900;
       font-size: 0.78rem;
       padding: 3px 7px;
       border-radius: 99px;
-      border: 2px solid #0f172a;
+      border: 2px solid var(--ink);
     }
 
     .overlay-modal {
@@ -1659,7 +1665,7 @@
       object-fit: cover;
       border: 5px solid var(--danger);
       box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25), 0 0 40px rgba(239, 68, 68, 0.7);
-      background: #1e293b;
+      background: var(--slate-800);
     }
     .loser-crown {
       position: absolute;
@@ -1806,7 +1812,7 @@
     }
     .top-btn:active { transform: scale(0.94); }
     .top-menu-btn { padding: 0; font-size: 1.4rem; line-height: 1; }
-    .top-menu-btn[aria-expanded="true"] { background: var(--accent); color: #0f172a; }
+    .top-menu-btn[aria-expanded="true"] { background: var(--accent); color: var(--ink); }
     .top-menu-btn.has-news::after {
       content: '';
       position: absolute;
@@ -1857,7 +1863,9 @@
     @media (max-height: 700px) { .status-banner { font-size: var(--fs-min); } }
     .seq-node { font-size: var(--fs-min); }
     @media (max-width: 360px) { .seq-arrow { font-size: var(--fs-min); } }
-    .seat-status { font-size: var(--fs-min); height: 13px; line-height: 13px; }
+    .seat-status { font-size: var(--fs-min); height: 13px; line-height: 13px; margin-top: 3px; }
+    /* Mão ampliada cobrindo a faixa de aviso: o aviso sobe para cima dos montes (syncBannerSpot) */
+    .felt.banner-up .status-banner { order: -1; }
     .discard-play-tag { top: -12px; }
     .discard-stack .discard-play-tag { top: -11px; }
     .mini-slot, .seats-compact .mini-slot, .seats-tight .mini-slot { font-size: var(--fs-min); letter-spacing: -0.5px; }
@@ -1903,7 +1911,7 @@
     #board-overlay .board-tabs { min-width: 0; }
     #board-overlay #btn-board-close { min-height: var(--tap); font-size: var(--fs-md); }
     /* "+ N iguais": ao lado do Recolher, em destaque */
-    #btn-select-same { margin-left: auto; background: rgba(245, 158, 11, 0.18); border-color: var(--accent); color: #fde68a; }
+    #btn-select-same { margin-left: auto; background: rgba(245, 158, 11, 0.18); border-color: var(--accent); color: var(--gold-soft); }
 
     /* Acessibilidade: texto só para leitores de tela e foco visível pelo teclado */
     .sr-only {
@@ -1935,7 +1943,7 @@
     #speed-title { color: var(--accent); }
     #speed-desc { font-size: 0.9rem; color: var(--text-dim); }
     #btn-speed-tap { font-size: 1.2rem; padding: 18px 28px; }
-    .badge.slot-num { background: #0f172a; color: var(--cyan); }
+    .badge.slot-num { background: var(--ink); color: var(--cyan); }
     .you-tag { color: var(--cyan); font-weight: 600; }
     .slot-right { display: flex; gap: 6px; align-items: center; }
     .btn.slot-x { padding: 3px 7px; font-size: 0.72rem; flex-shrink: 0; }
@@ -2003,7 +2011,7 @@
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(255,255,255,0.12);
     }
-    .clock-chip.clock-mine { border-color: var(--accent); color: #fde68a; }
+    .clock-chip.clock-mine { border-color: var(--accent); color: var(--gold-soft); }
     .clock-chip.clock-low { background: rgba(185, 28, 28, 0.85); border-color: #fca5a5; color: #fff; }
     .clock-chip.clock-low.clock-mine { animation: pulse 0.6s infinite alternate; }
     @media (prefers-reduced-motion: reduce) { .clock-chip.clock-low.clock-mine { animation: none; } }
@@ -2171,3 +2179,62 @@
       html[data-hand="left"]:not([data-panel="off"]) #screen-game > .game-body { grid-column: 2; }
       html[data-hand="left"]:not([data-panel="off"]) #board-overlay { grid-column: 1; }
     }
+
+    /* ===== Tablet em pé (e telas altas): a mesa cresce junto com a tela =====
+       Antes, o feltro ficava enorme e vazio com cartas e assentos do tamanho do celular. */
+    @media (min-width: 700px) and (min-height: 900px) and (orientation: portrait) {
+      :root { --card-w: 92px; --card-h: 132px; }
+      .seat { width: 124px; gap: 3px; }
+      .seat-avatar { width: 64px; height: 64px; }
+      .seat-name { max-width: 128px; font-size: 0.85rem; padding: 2px 9px; }
+      .seat-status { font-size: 0.8rem; height: 16px; line-height: 16px; }
+      .seat-hand-pill { font-size: 0.85rem; }
+      .seat .skull-badge { font-size: 0.8rem; }
+      .mini-slot { width: 30px; height: 41px; font-size: 0.9rem; border-radius: 4px; }
+      .opp-mini-table { gap: 5px; }
+      .pile-label { font-size: 0.85rem; }
+      .status-banner { font-size: 0.95rem; max-width: 80%; }
+      /* montes no meio do feltro, longe dos assentos e da mão */
+      .felt { justify-content: center; }
+      .my-table-row { --card-w: 58px; --card-h: 83px; gap: 10px; }
+      .layer-table-slot .my-table-row { --card-w: 52px; --card-h: 74px; }
+      /* 5 ou 6 jogadores: os assentos do arco ficam mais estreitos para não se encostarem */
+      .seats-many .seat { width: 96px; }
+      .seats-many .seat-avatar { width: 52px; height: 52px; }
+      .seats-many .seat-name { max-width: 96px; font-size: 0.75rem; }
+      .seats-many .mini-slot { width: 24px; height: 33px; font-size: 0.75rem; }
+      .seats-many .opp-mini-table { gap: 3px; }
+    }
+
+    /* ===== "Reduzir movimento" (Ajustes do sistema) =====
+       Nada gira, pulsa, treme ou voa. Avisos que surgem e somem (reações, GOMBRA!, DORMIU??)
+       continuam aparecendo, só que parados: entram e saem por transparência.
+       A barra do toque longo (lpFill) continua, porque mostra o tempo que falta. */
+    @media (prefers-reduced-motion: reduce) {
+      .seat.turn-active .seat-avatar-wrap::after, .gombra-btn:not(:disabled), .dormiu-btn.dormiu-ready,
+      .action-bar .turbo-big, .pulse-btn, .loser-crown, .player-zone.wake-shake, .shake-error,
+      .burn-flash, .coach-bubble.show, .loser-spotlight { animation: none; }
+      .seat.turn-active .seat-avatar { transform: none; }
+      .float-emoji { animation-name: fadeOnly; transform: translate(-50%, -80%); }
+      .dormiu-burst, .gombra-burst { animation-name: fadeOnly; }
+      .gameover-modal.active { animation-duration: 0.01ms; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+    @keyframes fadeOnly { 0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* Ilustração da tela inicial: preenche o espaço de baixo e leva os atalhos para o rodapé */
+    .home-art { display: block; width: min(300px, 78%); height: auto; align-self: center; margin-top: auto; pointer-events: none; }
+    .home-art + .home-links { margin-top: 0; }
+    @media (max-height: 700px) { .home-art { display: none; } .home-links { margin-top: 4px; } }
+
+    /* Placar sem partidas: estado vazio com ícone e explicação */
+    .board-empty-full { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 18px 12px; }
+    .board-empty-full .ico { width: 34px; height: 34px; color: var(--accent); opacity: 0.85; }
+    .board-empty-full b { color: var(--text); font-size: var(--fs-md); }
+    .board-empty-full span { color: var(--text-dim); font-size: var(--fs-sm); max-width: 30em; line-height: 1.35; }
+
+    /* Jogo aberto dentro de outro site: só um link para abrir direto (js/ponte.js) */
+    .framed-link { display: block; margin: 40px auto; max-width: 320px; padding: 14px 18px; text-align: center; border-radius: var(--radius); background: var(--accent); color: var(--ink); font-weight: 800; text-decoration: none; }
+
+    /* Botão Jogar à direita (Ajustes → Aparência): Pegar Monte passa para a esquerda */
+    html[data-play="right"] .action-bar { flex-direction: row-reverse; }

@@ -182,6 +182,7 @@
           </div>
           <div class="status-slot" data-for="home"></div>
 
+          <img class="home-art" src="icons/home-fan.svg" alt="" aria-hidden="true" width="360" height="202" />
           <nav class="home-links" aria-label="Mais opções">
             <button id="btn-tutorial" class="link-btn" type="button"><svg class="ico"><use href="#i-cap"/></svg><span>Tutorial</span></button>
             <button id="btn-open-board" class="link-btn" type="button"><svg class="ico"><use href="#i-trophy"/></svg><span>Placar</span></button>
@@ -426,11 +427,26 @@
                 <button type="button" class="look-opt" data-look="hand" data-value="left">Esquerda (canhoto)</button>
               </div>
             </div>
+            <div class="look-row" role="group" aria-labelledby="lbl-look-play">
+              <span id="lbl-look-play">Botão Jogar (o Pegar Monte fica do outro lado)</span>
+              <div class="look-options">
+                <button type="button" class="look-opt" data-look="play" data-value="left">À esquerda</button>
+                <button type="button" class="look-opt" data-look="play" data-value="right">À direita</button>
+              </div>
+            </div>
             <div class="look-row" role="group" aria-labelledby="lbl-look-panel">
               <span id="lbl-look-panel">Painel ao lado da mesa (telas largas, como no computador)</span>
               <div class="look-options">
                 <button type="button" class="look-opt" data-look="panel" data-value="on">Ligado</button>
                 <button type="button" class="look-opt" data-look="panel" data-value="off">Desligado</button>
+              </div>
+            </div>
+            <div class="look-row" role="group" aria-labelledby="lbl-look-bots">
+              <span id="lbl-look-bots">Ritmo dos bots (nas mesas em que você é o host)</span>
+              <div class="look-options">
+                <button type="button" class="look-opt" data-look="bots" data-value="slow">Calmo</button>
+                <button type="button" class="look-opt" data-look="bots" data-value="normal">Normal</button>
+                <button type="button" class="look-opt" data-look="bots" data-value="fast">Rápido</button>
               </div>
             </div>
             <div id="look-preview" class="look-preview" aria-hidden="true"></div>
@@ -486,6 +502,7 @@
           <button id="btn-board-game" class="menu-item" type="button"><svg class="ico"><use href="#i-trophy"/></svg><span>Placar</span></button>
           <button id="btn-history-game" class="menu-item" type="button"><svg class="ico"><use href="#i-list"/></svg><span>Jogadas</span></button>
           <button id="btn-rules-game" class="menu-item" type="button"><svg class="ico"><use href="#i-book"/></svg><span>Regras desta mesa</span></button>
+          <button id="btn-play-side" class="menu-item" type="button"><svg class="ico"><use href="#i-play"/></svg><span>Jogar à direita</span></button>
           <button id="btn-hand-side" class="menu-item" type="button"><svg class="ico"><use href="#i-hand"/></svg><span>Mão à esquerda</span></button>
           <button id="btn-mute-game" class="menu-item" type="button"><svg class="ico"><use href="#i-sound"/></svg><span>Som</span></button>
         </div>
@@ -570,7 +587,7 @@
           <button id="btn-ready-swap" class="btn btn-success">Pronto! Iniciar Jogo</button>
           <button id="btn-play-selected" class="btn start-hidden">Jogar Carta</button>
           <button id="btn-pickup-pile" class="btn btn-danger start-hidden">Pegar Monte</button>
-          <button id="btn-turbo-big" class="btn turbo-big start-hidden">⏩ Só restam bots — acelerar até o fim</button>
+          <button id="btn-turbo-big" class="btn turbo-big start-hidden"><svg class="ico" aria-hidden="true"><use href="#i-fast"/></svg> Só restam bots — acelerar até o fim</button>
         </div>
       </div>
 

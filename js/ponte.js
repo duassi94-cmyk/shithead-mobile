@@ -34,6 +34,21 @@ import { Retransmissao } from './rede/retransmissao.js';
 import { Mesa } from './mesa/componentes.js';
 import { Aparencia } from './servicos/aparencia.js';
 
+// Dentro de uma moldura de outro site (iframe): o jogo não abre ali. Evita que uma página
+// alheia "vista" o jogo e capture toques (o GitHub Pages não deixa mandar o cabeçalho
+// que bloqueia isso no servidor). Mostra um link para abrir o jogo direto.
+const FRAMED = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+if (FRAMED) {
+  document.body.textContent = '';
+  const a = document.createElement('a');
+  a.href = location.href;
+  a.target = '_top';
+  a.rel = 'noopener';
+  a.textContent = 'Abrir o Shithead! numa aba própria';
+  a.className = 'framed-link';
+  document.body.appendChild(a);
+}
+
 // Aparência escolhida neste aparelho (cores dos naipes, verso, feltro): antes de desenhar
 Aparencia.apply();
 
@@ -52,7 +67,9 @@ if ('serviceWorker' in navigator) {
 }
 
 // Agora o game.js (async = false: executa assim que chegar, depois desta ponte)
-const script = document.createElement('script');
-script.src = 'game.js';
-script.async = false;
-document.body.appendChild(script);
+if (!FRAMED) {
+  const script = document.createElement('script');
+  script.src = 'game.js';
+  script.async = false;
+  document.body.appendChild(script);
+}

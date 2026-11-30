@@ -24,6 +24,7 @@
     let aiTimeout = null;
     let speedLock = false;
     let toastTimer = null;
+    const HOME_TAGLINE = 'Cartas com amigos ou contra bots'; // subtítulo da tela inicial
 
     /* A limpeza de tudo que vem da rede (sanitize*, esc) e o código da sala moram em
        js/rede/sanitizar.js; chegam aqui pela ponte (js/ponte.js). */
@@ -137,8 +138,10 @@
       return ((h >>> 0) % 1000) / 1000; // 0..1
     }
 
+    // "Reduzir movimento" ligado no sistema: as cartas não voam (aparecem direto no lugar)
+    const REDUCED_MOTION = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     function animateCardFlight(fromRect, toRect, card, isFaceDown = false, duration = 340) {
-      if (!fromRect || !toRect) return;
+      if (!fromRect || !toRect || REDUCED_MOTION.matches) return;
       const fxLayer = document.getElementById('fx-layer');
       const flyingCard = createCardDOM(card, isFaceDown);
       flyingCard.classList.add('flying-card');
@@ -662,7 +665,10 @@
     function leaderboardHtml(records, emptyText, withBots = false) {
       const rows = computeStats(records);
       const botRows = withBots ? computeStats(records, true) : [];
-      if (rows.length === 0 && botRows.length === 0) return `<div class="board-empty">${emptyText}</div>`;
+      // Placar vazio: ícone, o motivo e o que vai aparecer aqui
+      if (rows.length === 0 && botRows.length === 0) return `<div class="board-empty board-empty-full">` +
+        `<svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><b>${emptyText}</b>` +
+        `<span>Ao fim de cada partida, o placar mostra quem sobrou com cartas (💀) e quem saiu primeiro (🥇).</span></div>`;
       let html = rows.length ? statsTableHtml(rows, true) : `<div class="board-empty">${emptyText}</div>`;
       if (botRows.length) html += `<div class="board-section-title">🤖 Bots (fora do ranking)</div>${statsTableHtml(botRows, false)}`;
       return html;
@@ -2593,7 +2599,15 @@
       }
     }
 
-    const BOT_DELAY_MS = 950;
+    // Tempo de "pensar" de cada bot: varia de jogada em jogada, como gente olhando a mão,
+    // e dá um respiro depois que o monte é queimado ou recolhido (para dar tempo de ver).
+    // Ajustes → Aparência → Ritmo dos bots multiplica tudo (calmo, normal, rápido).
+    const BOT_PACE = { slow: 1.6, normal: 1, fast: 0.55 };
+    function botDelayMs() {
+      let ms = 1200 + Math.random() * 800; // 1,2 a 2,0 s
+      if (G && G.discard.length === 0) ms += 500;
+      return Math.round(ms * (BOT_PACE[Aparencia.get().bots] || 1));
+    }
     const TURBO_DELAY_MS = 45;
 
     function scheduleBotIfNeeded() {
@@ -2615,7 +2629,7 @@
         mc.port2.postMessage(0);
         return;
       }
-      aiTimeout = setTimeout(run, BOT_DELAY_MS);
+      aiTimeout = setTimeout(run, botDelayMs());
     }
 
     // No modo acelerado, redesenhar/enviar a mesa a cada jogada é o que mais pesa:
@@ -3039,6 +3053,7 @@
       const seatW = Math.max(48, Math.min(76, Math.floor(oppArea.clientWidth / opp) - 4));
       oppArea.style.setProperty('--seat-w', compact ? `${seatW}px` : '');
       oppArea.classList.toggle('seats-tight', compact && seatW < 58); // muitos jogadores em tela estreita
+      oppArea.classList.toggle('seats-many', opp >= 4); // 5 ou 6 na mesa: assentos grandes (tablet) encolhem um pouco
       const positions = seatPositions(opp, compact);
       const seats = [];
       for (let offset = 1; offset < total; offset++) {
@@ -3180,7 +3195,31 @@
       const el = document.getElementById('my-table-cards');
       const target = document.getElementById(handOpen || LANDSCAPE_MQ.matches ? 'layer-table-slot' : 'my-table-slot');
       if (el && target && el.parentElement !== target) target.appendChild(el);
+      requestAnimationFrame(syncBannerSpot);
     }
+
+    // A mão ampliada sobe sobre a parte de baixo do feltro. O feltro reserva embaixo a altura
+    // que ela ocupa (aberta ou não, para os montes não pularem ao abrir) e, se mesmo assim ela
+    // cobrir a faixa de aviso, o aviso passa para cima dos montes.
+    function syncBannerSpot() {
+      const felt = document.getElementById('center-drop-zone');
+      const banner = document.getElementById('status-banner');
+      const zone = document.getElementById('player-zone');
+      const layer = zone && zone.querySelector('.hand-layer');
+      if (!felt || !banner) return;
+      if (layer && !LANDSCAPE_MQ.matches && layer.offsetHeight) {
+        // posição sem o deslize de entrada (14 px): topo da camada = base da zona - 46 - altura
+        const zr = zone.getBoundingClientRect();
+        const layerTop = zr.bottom - 46 - layer.offsetHeight;
+        const reserve = Math.max(0, Math.round(felt.getBoundingClientRect().bottom - layerTop + 6));
+        felt.style.setProperty('--hand-reserve', reserve + 'px');
+      } else felt.style.removeProperty('--hand-reserve');
+      felt.classList.remove('banner-up');
+      if (!layer || !zone.classList.contains('hand-open') || LANDSCAPE_MQ.matches) return;
+      // a camada entra com um deslize de 14 px: conta com ele
+      if (banner.getBoundingClientRect().bottom > layer.getBoundingClientRect().top - 16) felt.classList.add('banner-up');
+    }
+    window.addEventListener('resize', () => requestAnimationFrame(syncBannerSpot));
 
     function renderHandDock(me, sortedHand, hideHand, isMyTurn) {
       const fan = document.getElementById('dock-fan');
@@ -3620,7 +3659,7 @@
       document.querySelector('#screen-lobby .brand-header').classList.toggle('has-back', name !== 'home');
       const subs = { invite: 'Convite para uma sala', board: 'Placar', settings: 'Ajustes' };
       // (Início e Sala reescrevem o subtítulo com o estado da sala: "● Online")
-      setBrandSub(name === 'home' ? `build ${AppConfig.BUILD}` : (name === 'room' ? 'Mesa e regras' : subs[name]));
+      setBrandSub(name === 'home' ? HOME_TAGLINE : (name === 'room' ? 'Mesa e regras' : subs[name]));
       if (name === 'home') renderHomeView();
       else if (name === 'room') renderRoomView();
       else if (name === 'board') renderScoreboard();
@@ -3678,7 +3717,7 @@
         document.getElementById('lbl-home-leave-room').textContent = isHost ? 'Fechar sala' : 'Sair da sala';
       }
       // Topo: "● Online · sala X" enquanto houver sala; senão a versão
-      if (currentView === 'home') setBrandSub(room ? `Online · sala ${code}` : `build ${AppConfig.BUILD}`, room);
+      if (currentView === 'home') setBrandSub(room ? `Online · sala ${code}` : HOME_TAGLINE, room);
       // Numa sala, os caminhos de começar outra coisa ficam escondidos (evita confusão)
       ['play-bots-row', 'btn-create-host', 'btn-show-join'].forEach(id => { document.getElementById(id).hidden = room; });
       if (room) document.getElementById('join-box').style.display = 'none';
@@ -3773,7 +3812,8 @@
     document.getElementById('btn-leave-room').addEventListener('click', confirmLeaveRoom);
     document.getElementById('btn-home-leave-room').addEventListener('click', confirmLeaveRoom);
 
-    // Subtítulo do topo; online = bolinha verde antes do texto
+    // Subtítulo do topo; online = bolinha verde antes do texto.
+    // O número da build fica em Ajustes → Ajuda e diagnóstico (não na tela inicial).
     function setBrandSub(text, online = false) {
       const el = document.getElementById('lbl-brand-sub');
       el.classList.toggle('is-online', !!online);
@@ -4163,6 +4203,19 @@
       if (G) renderGame();
     });
     renderHandSideItem();
+    // Menu ⋯ da mesa: lado do botão Jogar (mesma opção de Ajustes → Aparência)
+    function renderPlaySideItem() {
+      const right = Aparencia.get().play === 'right';
+      const b = document.getElementById('btn-play-side');
+      b.setAttribute('aria-pressed', String(right));
+      b.querySelector('span').textContent = right ? 'Jogar à direita: ligado' : 'Jogar à direita: desligado';
+    }
+    document.getElementById('btn-play-side').addEventListener('click', () => {
+      Aparencia.set('play', Aparencia.get().play === 'right' ? 'left' : 'right');
+      SoundEngine.select();
+      renderPlaySideItem();
+    });
+    renderPlaySideItem();
 
     document.getElementById('box-look').addEventListener('click', (e) => {
       const b = e.target.closest('[data-look]');
@@ -4172,6 +4225,7 @@
       renderLookBox();
       if (b.dataset.look === 'panel') syncBoardDock();
       if (b.dataset.look === 'hand') renderHandSideItem();
+      if (b.dataset.look === 'play') renderPlaySideItem();
     });
 
     function renderSettingsView() {
@@ -4220,7 +4274,7 @@
     gameMenuBtn.addEventListener('click', () => setGameMenu(gameMenu.hidden));
     gameMenu.addEventListener('click', (e) => {
       // o som fica aberto para ver o novo estado; o resto fecha
-      if (e.target.closest('.menu-item') && !e.target.closest('#btn-mute-game, #btn-hand-side')) setGameMenu(false);
+      if (e.target.closest('.menu-item') && !e.target.closest('#btn-mute-game, #btn-hand-side, #btn-play-side')) setGameMenu(false);
     });
     document.addEventListener('pointerdown', (e) => {
       if (!gameMenu.hidden && !gameMenu.contains(e.target) && !gameMenuBtn.contains(e.target)) setGameMenu(false);

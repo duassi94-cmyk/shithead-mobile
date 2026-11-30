@@ -36,7 +36,7 @@ Há estilos prontos (**Da casa**, **Clássico**, **Caótico**), com 1 ou 2 baral
 - **Com amigos:** crie uma sala e mande o link ou o QR Code. A sala pode ser trancada, e quem cai da conexão volta para o mesmo lugar. Nas regras da sala, o host escolhe se um bot joga pela pessoa enquanto isso ou se a mesa espera até 3 minutos ela voltar.
 - **Cronômetro opcional:** 15, 30 ou 60 s por jogada; no fim do tempo, o bot joga pela pessoa, ela recolhe o monte ou é só um aviso.
 - **Na mesa:** histórico das jogadas, regras da mesa, placar da sessão, reações (GOMBRA!, DORMIU??) e "+ iguais" para selecionar cartas de mesmo valor.
-- **Do seu jeito:** 4 cores nos naipes, verso das cartas, cor da mesa e mão à esquerda (para canhotos).
+- **Do seu jeito:** 4 cores nos naipes, verso das cartas, cor da mesa, mão à esquerda (para canhotos), lado do botão Jogar e ritmo dos bots (calmo, normal ou rápido).
 - **Em qualquer tela:** celular em pé ou deitado, tablet e computador (com painel lateral).
 - **Acessível:** botões de pelo menos 44 px, textos de pelo menos 11 px, leitores de tela e teclado (Tab, Espaço, Enter).
 - **Funciona sem internet** contra bots, depois de aberto uma vez.

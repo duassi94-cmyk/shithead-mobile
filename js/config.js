@@ -8,7 +8,7 @@ const AppConfig = Object.freeze({
   VERSION: 'shithead-mobile-v5',
   // Build publicado: data + número da publicação do dia. Atualizar a cada publicação
   // no GitHub para os logs dizerem exatamente qual código estava rodando.
-  BUILD: '2026-11-11.1',
+  BUILD: '2026-11-30.1',
   // Versão do formato das mensagens entre aparelhos. Mudou o formato? Some 1:
   // o host pede para quem estiver com a versão antiga atualizar a página.
   PROTOCOL: 2,
@@ -40,10 +40,12 @@ const AppConfig = Object.freeze({
     { label: 'A', val: 14 },
     { label: '2', val: 15 }
   ],
+  // Nome na mesa sem o nível (o nível aparece no seletor do lobby): o mesmo nome em
+  // avisos, histórico, assento e fim de partida
   AI_PERSONAS: {
-    easy:   { id: 'easy',   name: 'Tio Barnabé (Fácil)',   level: 1 },
-    medium: { id: 'medium', name: 'Madame Lola (Médio)',   level: 2 },
-    hard:   { id: 'hard',   name: 'Dr. Chaos (Difícil)',   level: 3 }
+    easy:   { id: 'easy',   name: 'Tio Barnabé', levelName: 'Fácil',   level: 1 },
+    medium: { id: 'medium', name: 'Madame Lola', levelName: 'Médio',   level: 2 },
+    hard:   { id: 'hard',   name: 'Dr. Chaos',   levelName: 'Difícil', level: 3 }
   }
 });
 

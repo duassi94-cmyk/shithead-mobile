@@ -7,6 +7,8 @@
    - verso das cartas e cor do feltro da mesa
    - painel lateral (placar, jogadas, regras) fixo ao lado da mesa em telas largas
    - lado da mão: direita (padrão) ou esquerda (canhotos: espelha reações, botões e colunas)
+   - lado dos botões: Jogar à esquerda (padrão) ou à direita, com o Pegar Monte do outro lado
+   - ritmo dos bots: lento, normal ou rápido (só o tempo entre as jogadas; nada vai pela rede)
    Aplicada como atributos na raiz da página (data-suits, data-back, data-felt, data-panel, data-hand);
    o style.css troca as cores por variáveis. Valores fora da lista voltam ao padrão.
    ========================================================================== */
@@ -18,9 +20,11 @@ const OPTIONS = {
   back: ['red', 'blue', 'green', 'black'],
   felt: ['green', 'blue', 'wine'],
   panel: ['on', 'off'],
-  hand: ['right', 'left']
+  hand: ['right', 'left'],
+  play: ['left', 'right'], // lado do botão Jogar (o Pegar Monte fica do outro lado)
+  bots: ['slow', 'normal', 'fast'] // ritmo das jogadas dos bots (vale nas mesas em que você é o host)
 };
-const DEFAULTS = { suits: '2', back: 'red', felt: 'green', panel: 'on', hand: 'right' };
+const DEFAULTS = { suits: '2', back: 'red', felt: 'green', panel: 'on', hand: 'right', play: 'left', bots: 'normal' };
 
 // Escolha atual em memória: vale mesmo se o navegador não deixar gravar (modo privado)
 let current = null;
@@ -41,6 +45,7 @@ function apply(look = get()) {
   root.dataset.felt = look.felt;
   root.dataset.panel = look.panel;
   root.dataset.hand = look.hand;
+  root.dataset.play = look.play;
 }
 
 function set(key, value) {
